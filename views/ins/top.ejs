@@ -14,6 +14,9 @@
             <a href="/product" class="w3-bar-item w3-button">후기게시판</a>
             <a href="/customer" class="w3-bar-item w3-button">고객센터</a>
             <% if (session && session.user && session.user.role === 'admin') { %>
+                <a href="/lotto/history-page" class="w3-bar-item w3-button w3-text-theme">
+                    <i class="fa fa-history"></i> 분석 히스토리
+                </a>
                 <span class="w3-bar-item w3-text-theme">
                     <i class="fa fa-user-secret"></i> <%= session.user.username %>
                 </span>
