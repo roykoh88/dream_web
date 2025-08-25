@@ -55,7 +55,6 @@
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255,255,255,0.2);
             position: relative;
-            cursor: pointer;
         }
 
         .history-card:hover {
@@ -188,21 +187,18 @@
         }
 
         .action-buttons {
-            position: absolute;
-            top: 15px;
-            right: 15px;
             display: flex;
-            gap: 10px;
-            z-index: 10;
+            gap: 4px;
+            align-items: center;
         }
 
         .toggle-btn {
             background: linear-gradient(135deg, #667eea, #764ba2);
             color: white;
             border: none;
-            border-radius: 8px;
-            padding: 8px 12px;
-            font-size: 12px;
+            border-radius: 4px;
+            padding: 4px 8px;
+            font-size: 11px;
             cursor: pointer;
             transition: all 0.3s ease;
             display: flex;
@@ -215,9 +211,9 @@
             background: linear-gradient(135deg, #ff6b6b, #ee5a52);
             color: white;
             border: none;
-            border-radius: 8px;
-            padding: 8px 12px;
-            font-size: 12px;
+            border-radius: 4px;
+            padding: 4px 8px;
+            font-size: 11px;
             cursor: pointer;
             transition: all 0.3s ease;
             display: flex;
@@ -472,12 +468,7 @@
                 }
 
                 return `
-                    <div class="history-card" data-id="${item._id}" onclick="toggleDetails('${item._id}')">
-                        <div class="action-buttons">
-                            <button class="toggle-btn" onclick="event.stopPropagation(); toggleDetails('${item._id}')" title="자세히 보기">📋 자세히</button>
-                            <button class="delete-btn" onclick="event.stopPropagation(); deleteHistory('${item._id}')" title="삭제">🗑️ 삭제</button>
-                        </div>
-                        
+                    <div class="history-card" data-id="${item._id}">
                         <div class="history-header compact">
                             <div class="user-info">
                                 <span>👤 ${item.name}</span>
@@ -485,7 +476,13 @@
                                 <span>${item.year}년 ${item.month}월 ${item.day}일</span>
                                 <span>${item.calendar}</span>
                             </div>
-                            <div class="timestamp">${formatDate(item.createdAt)}</div>
+                            <div style="display: flex; align-items: center; gap: 15px;">
+                                <div class="timestamp">${formatDate(item.createdAt)}</div>
+                                <div class="action-buttons">
+                                    <button class="toggle-btn" onclick="toggleDetails('${item._id}')" title="자세히 보기">📋 자세히</button>
+                                    <button class="delete-btn" onclick="deleteHistory('${item._id}')" title="삭제">🗑️ 삭제</button>
+                                </div>
+                            </div>
                         </div>
                         
                         <div class="details-section" id="details-${item._id}">
@@ -575,12 +572,12 @@
                                  </div>
                              ` : ''}
                             
-                            <div class="final-numbers">
-                                <h4>🎯 최종 추천 번호:</h4>
-                                <div>${finalNumbers}</div>
-                            </div>
-                        </div>
-                    </div>
+                                                         <div class="final-numbers">
+                                 <h4>🎯 최종 추천 번호:</h4>
+                                 <div>${finalNumbers}</div>
+                             </div>
+                         </div>
+                     </div>
                 `;
             }).join('');
         }
